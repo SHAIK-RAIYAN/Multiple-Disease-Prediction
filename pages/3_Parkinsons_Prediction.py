@@ -10,6 +10,56 @@ parent_dir = os.path.dirname(working_dir)
 model_path = os.path.join(parent_dir, 'models', 'parkinson_model.sav')
 parkinsons_model = pickle.load(open(model_path, 'rb'))
 
+# Hide Streamlit UI elements and add Back to Home button
+hide_ui_css = '''
+<style>
+    /* Hide Sidebar */
+    [data-testid="stSidebar"] {
+        display: none;
+    }
+    
+    /* Hide Header */
+    header {
+        visibility: hidden;
+    }
+    
+    /* Hide Deploy button and hamburger menu */
+    .stDeployButton {
+        display: none;
+    }
+    
+    [data-testid="stHeader"] {
+        display: none;
+    }
+    
+    /* Back to Home button styling */
+    .back-home-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #00d4ff 0%, #00f5e4 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    }
+    
+    .back-home-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+    }
+</style>
+'''
+st.markdown(hide_ui_css, unsafe_allow_html=True)
+
+# Back to Home button
+st.markdown(
+    '<a href="https://YOUR-VERCEL-URL.vercel.app" class="back-home-btn" target="_self">← Back to Home</a>',
+    unsafe_allow_html=True
+)
+
 # Page title
 st.title("Parkinson's Disease Prediction using ML")
 
