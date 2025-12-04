@@ -2,122 +2,78 @@ import os
 import pickle
 import streamlit as st
 
-# Load the saved model
-
-st.set_page_config(page_title="Diabetes Prediction", layout="wide", page_icon="")
+st.set_page_config(page_title="Diabetes Prediction", layout="wide", page_icon="🔍")
 
 working_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(working_dir)
-
-# Load the saved model
 model_path = os.path.join(parent_dir, 'models', 'diabete_model.sav')
 diabetes_model = pickle.load(open(model_path, 'rb'))
 
-# Hide Streamlit UI elements and add Back to Home button
-hide_ui_css = '''
+st.markdown("""
 <style>
-    /* Hide Sidebar */
-    [data-testid="stSidebar"] {
-        display: none;
-    }
+    [data-testid="stSidebar"] {display: none;}
+    header {visibility: hidden;}
+    .stDeployButton {display: none;}
+    [data-testid="stHeader"] {display: none;}
     
-    /* Hide Header */
-    header {
-        visibility: hidden;
-    }
-    
-    /* Hide Deploy button and hamburger menu */
-    .stDeployButton {
-        display: none;
-    }
-    
-    [data-testid="stHeader"] {
-        display: none;
-    }
-    
-    /* Back to Home button styling */
     .back-home-btn {
         display: inline-block;
         padding: 10px 20px;
         margin-bottom: 20px;
         background: linear-gradient(135deg, #00d4ff 0%, #00f5e4 100%);
-        color: white;
+        color: white !important;
         text-decoration: none;
         border-radius: 8px;
         font-weight: 600;
         transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
     }
-    
     .back-home-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
     }
-</style>
-'''
-st.markdown(hide_ui_css, unsafe_allow_html=True)
 
-# Back to Home button
-st.markdown(
-    '<a href="https://YOUR-VERCEL-URL.vercel.app" class="back-home-btn" target="_self">← Back to Home</a>',
-    unsafe_allow_html=True
-)
-
-# Background styling
-page_bg_img = '''
-<style>
     [data-testid="stAppViewContainer"] {
         background-image: url("https://github.com/SHAIK-RAIYAN-2022-CSE/malaria/blob/main/Images-free-abstract-minimalist-wallpaper-HD.jpg?raw=true");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
     }
-    [data-testid="stHeader"] {
-        background: rgba(0, 0, 0, 0);
-    }
     .block-container {
-        max-width: 700px;
+        max-width: 800px;
         margin: 50px auto;
         padding: 25px;
-        border: 2px solid #ccc;
+        border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 15px;
-        background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(12px);
-        box-shadow: 0px 6px 24px rgba(0, 0, 0, 0.8);
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     }
     input {
-        background-color: white !important;
+        background-color: rgba(255, 255, 255, 0.9) !important;
         color: black !important;
-        border-radius: 10px;
-        border: 1px solid #ccc;
+        border-radius: 5px;
         padding: 10px;
-        font-size: 16px;
     }
     .stButton>button {
-        background-color: #FF6347;
+        background: linear-gradient(135deg, #FF6347 0%, #ff4757 100%);
         color: white;
-        font-size: 18px;
-        padding: 12px 28px;
-        border-radius: 10px;
-        transition: 0.3s;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
     }
-    .stButton>button:hover {
-        background-color: white;
-        color: #FF6347;
-        border: 2px solid #FF6347;
-    }
-    h1, h2, h3, h4, h5, h6, p {
+    h1, h2, h3, p, label, .stSelectbox label, .stNumberInput label {
         color: white !important;
-        text-align: center;
     }
 </style>
-'''
-st.markdown(page_bg_img, unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 
-# Title
-st.markdown("<h1>🔍 Diabetes Prediction using Machine Learning</h1>", unsafe_allow_html=True)
+st.markdown('<a href="https://YOUR-VERCEL-URL.vercel.app" class="back-home-btn" target="_self">← Back to Home</a>', unsafe_allow_html=True)
 
-# Location input
+st.markdown("<h1>🔍 Diabetes Prediction</h1>", unsafe_allow_html=True)
+
 state = st.selectbox(
     'Select your location (Indian State)', 
     ['', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 
@@ -127,7 +83,6 @@ state = st.selectbox(
      'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal']
 )
 
-# Collect user input
 col1, col2 = st.columns(2)
 
 with col1:
@@ -142,8 +97,7 @@ with col2:
     BMI = st.number_input('BMI value', min_value=0.0, max_value=60.0, value=22.0, step=0.1)
     Age = st.number_input('Age of the Person', min_value=1, max_value=120, value=30)
 
-# Prediction logic
-if st.button('Get Diabetes Test Result 🧪'):
+if st.button('Get Diabetes Test Result'):
     if state == '':
         st.error("Please select your location.")
     else:
