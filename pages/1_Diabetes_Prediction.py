@@ -70,7 +70,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown('<a href="https://YOUR-VERCEL-URL.vercel.app" class="back-home-btn" target="_self">← Back to Home</a>', unsafe_allow_html=True)
+st.markdown('<a href="https://debug-your-disease.vercel.app" class="back-home-btn" target="_self">← Back to Home</a>', unsafe_allow_html=True)
 
 st.markdown("<h1>🔍 Diabetes Prediction</h1>", unsafe_allow_html=True)
 

@@ -11,7 +11,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-VERCEL_URL = "https://your-vercel-project-name.vercel.app"
+VERCEL_URL = "https://debug-your-disease.vercel.app"
 
 st.title("Redirecting to Home Page...")
 st.markdown(f'<meta http-equiv="refresh" content="0; url={VERCEL_URL}">', unsafe_allow_html=True)
